@@ -1,0 +1,33 @@
+/* Keep formulas left-to-right in this RTL vault (the same rule the website uses
+   in web/extra.css). Without it, inline math inside Persian text inherits
+   direction: rtl and the browser mirrors bracket characters, so a[.] is shown
+   with its brackets reversed. */
+
+/* Reading view and Live Preview: inline and display math */
+.markdown-rendered .math,
+.markdown-source-view .math,
+mjx-container {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Persian text inside \text{...} keeps its own right-to-left order */
+mjx-mtext {
+  unicode-bidi: plaintext;
+}
+
+/* Inline code expressions in Persian text
+   (only inline code: code inside a code block (pre) must keep its line breaks) */
+.markdown-rendered :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Inline code in Live Preview */
+.markdown-source-view.mod-cm6 .cm-inline-code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
